@@ -1,0 +1,577 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Ajustes | Assistente Financeiro</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <style>
+        body {
+            background: #f6f5fb;
+            font-family: Arial, sans-serif;
+            color: #30294b;
+            min-height: 100vh;
+        }
+
+        .navbar-custom {
+            background: white;
+            border-bottom: 1px solid #eeecf4;
+            padding: 15px 0;
+        }
+
+        .logo {
+            width: 43px;
+            height: 43px;
+            background: #eeeafd;
+            border-radius: 13px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+        }
+
+        .brand-name {
+            font-weight: 700;
+            font-size: 16px;
+            color: #30294b;
+        }
+
+        .page-title {
+            font-size: 25px;
+            font-weight: 700;
+            color: #30294b;
+        }
+
+        .subtitle {
+            color: #89849a;
+            font-size: 14px;
+        }
+
+        .content-card {
+            background: white;
+            border: none;
+            border-radius: 18px;
+            padding: 24px;
+            box-shadow: 0 4px 16px rgba(57, 43, 105, 0.04);
+            height: 100%;
+        }
+
+        .section-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #30294b;
+        }
+
+        .section-description {
+            color: #89849a;
+            font-size: 13px;
+        }
+
+        .form-label {
+            font-size: 14px;
+            font-weight: 600;
+            color: #39334f;
+        }
+
+        .form-control,
+        .form-select {
+            border: 1px solid #dedbea;
+            border-radius: 11px;
+            padding: 12px;
+        }
+
+        .form-control:focus,
+        .form-select:focus {
+            border-color: #8b79d1;
+            box-shadow: 0 0 0 0.2rem rgba(105, 85, 189, 0.12);
+        }
+
+        .btn-primary-custom {
+            background: #6955bd;
+            color: white;
+            border: none;
+            border-radius: 11px;
+            padding: 12px 18px;
+            font-weight: 600;
+        }
+
+        .btn-primary-custom:hover {
+            background: #5743a8;
+            color: white;
+        }
+
+        .btn-back {
+            color: #6955bd;
+            background: white;
+            border: 1px solid #dedbea;
+            border-radius: 10px;
+            padding: 9px 15px;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .btn-back:hover {
+            background: #eeeafd;
+            color: #5743a8;
+        }
+
+        .item-row {
+            border-bottom: 1px solid #eeecf4;
+            padding: 15px 0;
+        }
+
+        .item-row:last-child {
+            border-bottom: none;
+        }
+
+        .item-name {
+            font-weight: 600;
+            color: #39334f;
+            font-size: 14px;
+        }
+
+        .item-detail {
+            color: #89849a;
+            font-size: 12px;
+        }
+
+        .btn-edit {
+            color: #6955bd;
+            background: #eeeafd;
+            border: none;
+            border-radius: 8px;
+            padding: 7px 11px;
+            font-size: 12px;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .btn-delete {
+            color: #dc3545;
+            background: #fff0f0;
+            border: none;
+            border-radius: 8px;
+            padding: 7px 11px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 25px 10px;
+            color: #89849a;
+            font-size: 13px;
+        }
+
+        .empty-icon {
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+
+        footer {
+            color: #aaa5b6;
+            font-size: 12px;
+            padding: 30px 0;
+        }
+
+        @media (max-width: 576px) {
+            .content-card {
+                padding: 19px;
+            }
+
+            .page-title {
+                font-size: 22px;
+            }
+
+            .brand-name {
+                font-size: 14px;
+            }
+
+            .item-actions {
+                margin-top: 12px;
+            }
+        }
+        
+        .historico-rendas summary {
+            cursor: pointer;
+            list-style: none;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .historico-rendas summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .historico-rendas summary::after {
+            content: '+';
+            font-size: 24px;
+            color: #6955bd;
+        }
+
+        .historico-rendas[open] summary::after {
+            content: '−';
+        }
+        
+    </style>
+</head>
+
+<body>
+
+    <!-- CABEÇALHO -->
+    <nav class="navbar-custom">
+        <div class="container d-flex align-items-center justify-content-between">
+
+            <div class="d-flex align-items-center gap-2">
+                <div class="logo">💰</div>
+
+                <div class="brand-name">
+                    Assistente Financeiro
+                </div>
+            </div>
+
+            <a href="{% url 'home' %}" class="btn-back">
+                ← Voltar ao painel
+            </a>
+
+        </div>
+    </nav>
+
+
+    <main class="container py-4">
+
+        <!-- TÍTULO -->
+        <section class="mb-4">
+
+            <h1 class="page-title">
+                ⚙️ Ajustes financeiros
+            </h1>
+
+            <p class="subtitle">
+                Configure sua renda e organize suas categorias de despesas.
+            </p>
+
+        </section>
+
+
+        <!-- MENSAGENS -->
+        {% if messages %}
+
+            {% for message in messages %}
+
+                <div class="alert
+                    {% if message.tags == 'success' %}alert-success
+                    {% elif message.tags == 'error' %}alert-danger
+                    {% else %}alert-info{% endif %}"
+                    role="alert">
+
+                    {{ message }}
+
+                </div>
+
+            {% endfor %}
+
+        {% endif %}
+
+
+        <!-- RENDA MENSAL -->
+        <section class="content-card mb-4">
+
+            <div class="mb-4">
+
+                <h2 class="section-title">
+                    💵 Minha renda mensal
+                </h2>
+
+                <p class="section-description">
+                    Informe quanto você recebe em cada mês.
+                    Você poderá configurar valores diferentes.
+                </p>
+
+            </div>
+
+
+            <form method="post">
+
+                {% csrf_token %}
+
+                <input type="hidden" name="acao" value="renda">
+
+                {% for error in renda_form.non_field_errors %}
+                    <div class="alert alert-danger">
+                        {{ error }}
+                    </div>
+                {% endfor %}
+
+                <div class="row g-3">
+
+                    <div class="col-12 col-md-4">
+
+                        <label class="form-label">
+                            {{ renda_form.mes.label }}
+                        </label>
+
+                        {{ renda_form.mes }}
+
+                        {% for error in renda_form.mes.errors %}
+                            <div class="text-danger small">
+                                {{ error }}
+                            </div>
+                        {% endfor %}
+
+                    </div>
+
+
+                    <div class="col-12 col-md-4">
+
+                        <label class="form-label">
+                            {{ renda_form.ano.label }}
+                        </label>
+
+                        {{ renda_form.ano }}
+
+                        {% for error in renda_form.ano.errors %}
+                            <div class="text-danger small">
+                                {{ error }}
+                            </div>
+                        {% endfor %}
+
+                    </div>
+
+
+                    <div class="col-12 col-md-4">
+
+                        <label class="form-label">
+                            {{ renda_form.valor.label }}
+                        </label>
+
+                        {{ renda_form.valor }}
+
+                        {% for error in renda_form.valor.errors %}
+                            <div class="text-danger small">
+                                {{ error }}
+                            </div>
+                        {% endfor %}
+
+                    </div>
+
+                </div>
+
+                <div class="mt-4">
+
+                    <button type="submit" class="btn-primary-custom w-100">
+                        Salvar renda mensal
+                    </button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+
+        
+        <!-- HISTÓRICO DE RENDAS -->
+
+        <section class="content-card mb-4">
+
+            <details class="historico-rendas">
+
+                <summary class="section-title">
+                    📅 Minhas rendas cadastradas
+                    ({{ rendas|length }})
+                </summary>
+
+                <p class="section-description mt-2 mb-3">
+                    Consulte ou exclua as rendas cadastradas para cada mês.
+                </p>
+
+                {% for renda in rendas %}
+
+                    <div class="item-row d-flex justify-content-between
+                                align-items-center flex-wrap gap-2">
+
+                        <div>
+
+                            <div class="item-name">
+                                {{ renda.mes|stringformat:"02d" }}/{{ renda.ano }}
+                            </div>
+
+                            <div class="item-detail">
+                                Renda mensal
+                            </div>
+
+                        </div>
+
+                        <div class="d-flex align-items-center gap-3">
+
+                            <strong>
+                                R$ {{ renda.valor|floatformat:2 }}
+                            </strong>
+
+                            <form method="post"
+                                action="{% url 'excluir_renda' renda.id %}"
+                                onsubmit="return confirm('Tem certeza que deseja excluir a renda deste mês? Esta ação não poderá ser desfeita.');">
+
+                                {% csrf_token %}
+
+                                <button type="submit" class="btn-delete">
+                                    Excluir
+                                </button>
+
+                            </form>
+
+                        </div>
+
+                    </div>
+
+                {% empty %}
+
+                    <div class="empty-state">
+
+                        <div class="empty-icon">💵</div>
+
+                        Você ainda não possui rendas cadastradas.
+
+                    </div>
+
+                {% endfor %}
+
+            </details>
+
+        </section>
+
+
+
+        <!-- NOVA CATEGORIA -->
+        <section class="content-card mb-4">
+
+            <div class="mb-4">
+
+                <h2 class="section-title">
+                    🏷️ Nova categoria
+                </h2>
+
+                <p class="section-description">
+                    Crie categorias para organizar suas despesas.
+                </p>
+
+            </div>
+
+
+            <form method="post">
+
+                {% csrf_token %}
+
+                <input type="hidden" name="acao" value="categoria">
+
+                {% for error in categoria_form.non_field_errors %}
+                    <div class="alert alert-danger">
+                        {{ error }}
+                    </div>
+                {% endfor %}
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        {{ categoria_form.nome.label }}
+                    </label>
+
+                    {{ categoria_form.nome }}
+
+                    {% for error in categoria_form.nome.errors %}
+                        <div class="text-danger small mt-1">
+                            {{ error }}
+                        </div>
+                    {% endfor %}
+
+                </div>
+
+
+                <button type="submit" class="btn-primary-custom w-100">
+                    Adicionar categoria
+                </button>
+
+            </form>
+
+        </section>
+
+
+        <!-- LISTA DE CATEGORIAS -->
+        <section class="content-card">
+
+            <h2 class="section-title mb-1">
+                📂 Minhas categorias
+            </h2>
+
+            <p class="section-description mb-3">
+                Gerencie as categorias utilizadas no seu orçamento.
+            </p>
+
+
+            {% for categoria in categorias %}
+
+                <div class="item-row">
+
+                    <div class="d-flex justify-content-between
+                                align-items-center flex-wrap">
+
+                        <div class="item-name">
+                            {{ categoria.nome }}
+                        </div>
+
+                        <div class="d-flex gap-2 item-actions">
+
+                            <a href="{% url 'editar_categoria' categoria.id %}"
+                               class="btn-edit">
+                                Editar
+                            </a>
+
+                            <form method="post"
+                                  action="{% url 'excluir_categoria' categoria.id %}"
+                                  onsubmit="return confirm('Tem certeza que deseja excluir esta categoria?');">
+
+                                {% csrf_token %}
+
+                                <button type="submit" class="btn-delete">
+                                    Excluir
+                                </button>
+
+                            </form>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            {% empty %}
+
+                <div class="empty-state">
+
+                    <div class="empty-icon">🏷️</div>
+
+                    Você ainda não possui categorias cadastradas.
+
+                </div>
+
+            {% endfor %}
+
+        </section>
+
+
+        <footer class="text-center">
+            Assistente Financeiro Pessoal © 2026
+        </footer>
+
+    </main>
+
+</body>
+</html>

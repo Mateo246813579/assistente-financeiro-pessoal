@@ -1,0 +1,529 @@
+
+{% load l10n %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Painel | Assistente Financeiro</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css"
+          rel="stylesheet"
+          integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX"
+          crossorigin="anonymous">
+
+    <style>
+        body {
+            background: #f6f5fb;
+            font-family: Arial, sans-serif;
+            color: #30294b;
+            min-height: 100vh;
+        }
+
+        .navbar-custom {
+            background: white;
+            border-bottom: 1px solid #eeecf4;
+            padding: 16px 0;
+        }
+
+        .logo {
+            width: 43px;
+            height: 43px;
+            background: #eeeafd;
+            border-radius: 13px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+        }
+
+        .brand-name {
+            font-weight: 700;
+            font-size: 17px;
+            color: #30294b;
+        }
+
+        .welcome {
+            font-size: 25px;
+            font-weight: 700;
+            color: #30294b;
+        }
+
+        .subtitle {
+            color: #89849a;
+            font-size: 14px;
+        }
+
+        .month-label {
+            display: inline-block;
+            background: #eeeafd;
+            color: #6955bd;
+            border-radius: 30px;
+            padding: 8px 15px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .metric-card {
+            background: white;
+            border: none;
+            border-radius: 18px;
+            padding: 22px;
+            height: 100%;
+            box-shadow: 0 4px 16px rgba(57, 43, 105, 0.04);
+        }
+
+        .metric-icon {
+            width: 43px;
+            height: 43px;
+            border-radius: 13px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            margin-bottom: 17px;
+        }
+
+        .income-icon {
+            background: #e5f7ed;
+        }
+
+        .expense-icon {
+            background: #fff0e8;
+        }
+
+        .balance-icon {
+            background: #eeeafd;
+        }
+
+        .metric-label {
+            color: #89849a;
+            font-size: 13px;
+            margin-bottom: 8px;
+        }
+
+        .metric-value {
+            font-size: 25px;
+            font-weight: 700;
+            color: #30294b;
+            overflow-wrap: anywhere;
+        }
+
+        .balance-value {
+            color: #16a36a;
+        }
+
+        .danger-value {
+            color: #dc3545;
+        }
+
+        .content-card {
+            background: white;
+            border: none;
+            border-radius: 18px;
+            padding: 24px;
+            box-shadow: 0 4px 16px rgba(57, 43, 105, 0.04);
+        }
+
+        .section-title {
+            font-weight: 700;
+            font-size: 17px;
+            color: #30294b;
+        }
+
+        .progress {
+            height: 12px;
+            border-radius: 20px;
+            background: #eeeaf5;
+        }
+
+        .progress-bar {
+            background: #6955bd;
+            border-radius: 20px;
+            transition: width 0.5s ease;
+        }
+
+        .progress-bar.bg-danger {
+            background-color: #dc3545 !important;
+        }
+
+        .btn-logout {
+            border: 1px solid #dedbea;
+            color: #6955bd;
+            background: white;
+            border-radius: 10px;
+            padding: 8px 15px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .btn-logout:hover {
+            background: #eeeafd;
+            color: #5743a8;
+        }
+
+        .empty-icon {
+            font-size: 35px;
+            margin-bottom: 12px;
+        }
+
+        footer {
+            color: #aaa5b6;
+            font-size: 12px;
+            padding: 30px 0;
+        }
+
+        @media (max-width: 576px) {
+            .welcome {
+                font-size: 22px;
+            }
+
+            .metric-card {
+                padding: 19px;
+            }
+
+            .metric-value {
+                font-size: 23px;
+            }
+
+            .content-card {
+                padding: 20px;
+            }
+
+            .brand-name {
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- CABEÇALHO -->
+    
+    <nav class="navbar-custom">
+        <div class="container d-flex align-items-center
+                    justify-content-between flex-wrap gap-2">
+
+            <div class="d-flex align-items-center gap-2">
+
+                <div class="logo">💰</div>
+
+                <div class="brand-name">
+                    Assistente Financeiro
+                </div>
+
+            </div>
+
+            <div class="d-flex align-items-center gap-2">
+
+                <a href="{% url 'ajustes' %}"
+                class="btn-logout text-decoration-none">
+                    ⚙️ Ajustes
+                </a>
+
+                <form method="post" action="{% url 'logout' %}">
+                    {% csrf_token %}
+
+                    <button type="submit" class="btn-logout">
+                        Sair da conta
+                    </button>
+                </form>
+
+            </div>
+
+        </div>
+    </nav>
+
+
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main class="container py-4">
+
+        <!-- SAUDAÇÃO -->
+        <section class="mb-4">
+
+            <h1 class="welcome">
+                Olá, {{ request.user.username }}! 👋
+            </h1>
+
+            <p class="subtitle">
+                Aqui está o resumo das suas finanças.
+            </p>
+
+            <span class="month-label">
+                {{ mes_atual }} de {{ ano_atual }}
+            </span>
+
+        </section>
+
+
+        <!-- MENSAGENS DO SISTEMA -->
+        {% if messages %}
+
+            {% for message in messages %}
+
+                <div class="alert
+                    {% if message.tags == 'success' %}alert-success
+                    {% elif message.tags == 'error' %}alert-danger
+                    {% elif message.tags == 'warning' %}alert-warning
+                    {% else %}alert-info{% endif %}"
+                    role="alert">
+
+                    {{ message }}
+
+                </div>
+
+            {% endfor %}
+
+        {% endif %}
+
+
+        <!-- INDICADORES FINANCEIROS -->
+        <section class="row g-3 mb-4">
+
+            <!-- RENDA -->
+            <div class="col-12 col-md-4">
+
+                <div class="metric-card">
+
+                    <div class="metric-icon income-icon">
+                        💵
+                    </div>
+
+                    <p class="metric-label">
+                        Renda deste mês
+                    </p>
+
+                    {% if renda_configurada %}
+
+                        <div class="metric-value">
+                            R$ {{ renda.valor|floatformat:2 }}
+                        </div>
+
+                    {% else %}
+
+                        <div class="metric-value">
+                            Não configurada
+                        </div>
+
+                        <small class="text-muted">
+                            Configure sua renda mensal.
+                        </small>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+
+            <!-- GASTOS -->
+            <div class="col-12 col-md-4">
+
+                <div class="metric-card">
+
+                    <div class="metric-icon expense-icon">
+                        🛒
+                    </div>
+
+                    <p class="metric-label">
+                        Total de gastos
+                    </p>
+
+                    <div class="metric-value">
+                        R$ {{ total_gastos|floatformat:2 }}
+                    </div>
+
+                    <small class="text-muted">
+                        Incluindo parcelas deste mês.
+                    </small>
+
+                </div>
+
+            </div>
+
+
+            <!-- SALDO -->
+            <div class="col-12 col-md-4">
+
+                <div class="metric-card">
+
+                    <div class="metric-icon balance-icon">
+                        📊
+                    </div>
+
+                    <p class="metric-label">
+                        Saldo restante
+                    </p>
+
+                    {% if renda_configurada %}
+
+                        {% if orcamento_excedido %}
+
+                            <div class="metric-value danger-value">
+                                R$ {{ saldo|floatformat:2 }}
+                            </div>
+
+                        {% else %}
+
+                            <div class="metric-value balance-value">
+                                R$ {{ saldo|floatformat:2 }}
+                            </div>
+
+                        {% endif %}
+
+                    {% else %}
+
+                        <div class="metric-value">
+                            —
+                        </div>
+
+                        <small class="text-muted">
+                            Aguardando configuração da renda.
+                        </small>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ORÇAMENTO MENSAL -->
+        <section class="content-card mb-4">
+
+            <h2 class="section-title mb-4">
+                📈 Comprometimento do orçamento
+            </h2>
+
+            {% if renda_configurada %}
+
+                {% if renda.valor %}
+
+                    <div class="d-flex justify-content-between mb-2">
+
+                        <span class="subtitle">
+                            Percentual utilizado
+                        </span>
+
+                        <strong>
+                            {{ percentual_gasto|floatformat:1 }}%
+                        </strong>
+
+                    </div>
+
+
+                    <div class="progress mb-3">
+
+                        <div class="progress-bar
+                            {% if orcamento_excedido %}bg-danger{% endif %}"
+                            role="progressbar"
+                            style="width: {{ percentual_barra|unlocalize }}%;"
+                            aria-valuenow="{{ percentual_barra|unlocalize }}"
+                            aria-valuemin="0"
+                            aria-valuemax="100">
+                        </div>
+
+                    </div>
+
+
+                    {% if orcamento_excedido %}
+
+                        <div class="alert alert-danger mb-0">
+                            Atenção! Seus gastos ultrapassaram sua renda mensal.
+                        </div>
+
+                    {% else %}
+
+                        <p class="subtitle mb-0">
+                            Você ainda possui parte da sua renda disponível.
+                        </p>
+
+                    {% endif %}
+
+                {% else %}
+
+                    <div class="alert alert-info mb-0">
+                        Sua renda mensal está zerada.
+                        Configure um valor positivo para acompanhar
+                        o percentual do orçamento.
+                    </div>
+
+                {% endif %}
+
+            {% else %}
+
+                <div class="alert alert-warning mb-0">
+                    Você ainda não cadastrou sua renda para este mês.
+                    Em breve disponibilizaremos a área de configurações.
+                </div>
+
+            {% endif %}
+
+        </section>
+
+        
+        <!-- MOVIMENTAÇÕES E ACESSOS -->
+        <section class="content-card text-center">
+
+            <div class="empty-icon">📋</div>
+
+            <h2 class="section-title">
+                Suas movimentações
+            </h2>
+
+            <p class="subtitle mb-4">
+                Registre suas compras, acompanhe suas despesas
+                e visualize seus compromissos financeiros.
+            </p>
+
+            <div class="row g-3">
+
+                <div class="col-12 col-md-6">
+
+                    <a href="{% url 'nova_despesa' %}"
+                    class="btn btn-primary w-100"
+                    style="background:#6955bd; border:none;
+                            border-radius:11px; padding:13px;
+                            font-weight:600;">
+
+                        + Cadastrar nova despesa
+
+                    </a>
+
+                </div>
+
+                <div class="col-12 col-md-6">
+
+                    <a href="{% url 'projecoes' %}"
+                    class="btn btn-primary w-100"
+                    style="background:#eeeafd; color:#6955bd;
+                            border:none; border-radius:11px;
+                            padding:13px; font-weight:600;">
+
+                        📊 Ver projeções financeiras
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+
+        <!-- RODAPÉ -->
+        <footer class="text-center">
+            Assistente Financeiro Pessoal © {{ ano_atual }}
+        </footer>
+
+    </main>
+
+</body>
+</html>

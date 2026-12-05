@@ -1,0 +1,141 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Editar categoria | Assistente Financeiro</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <style>
+        body {
+            background: #f6f5fb;
+            font-family: Arial, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .edit-card {
+            background: white;
+            width: 100%;
+            max-width: 440px;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 8px 30px rgba(57, 43, 105, 0.08);
+        }
+
+        .title {
+            color: #30294b;
+            font-weight: 700;
+        }
+
+        .subtitle {
+            color: #89849a;
+            font-size: 14px;
+        }
+
+        .form-control {
+            padding: 13px;
+            border-radius: 11px;
+            border: 1px solid #dedbea;
+        }
+
+        .btn-save {
+            background: #6955bd;
+            color: white;
+            border: none;
+            border-radius: 11px;
+            padding: 13px;
+            width: 100%;
+            font-weight: 600;
+        }
+
+        .btn-save:hover {
+            background: #5743a8;
+            color: white;
+        }
+
+        .btn-back {
+            display: block;
+            text-align: center;
+            margin-top: 18px;
+            color: #6955bd;
+            text-decoration: none;
+            font-weight: 600;
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="edit-card">
+
+        <div class="text-center mb-4">
+
+            <div style="font-size: 35px;">🏷️</div>
+
+            <h1 class="title h4 mt-2">
+                Editar categoria
+            </h1>
+
+            <p class="subtitle">
+                Altere o nome da categoria abaixo.
+            </p>
+
+        </div>
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-info">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        <form method="post">
+
+            {% csrf_token %}
+
+            {% for error in form.non_field_errors %}
+                <div class="alert alert-danger">
+                    {{ error }}
+                </div>
+            {% endfor %}
+
+            <div class="mb-4">
+
+                <label for="{{ form.nome.id_for_label }}"
+                       class="form-label fw-semibold">
+                    Nome da categoria
+                </label>
+
+                {{ form.nome }}
+
+                {% for error in form.nome.errors %}
+                    <div class="text-danger small mt-2">
+                        {{ error }}
+                    </div>
+                {% endfor %}
+
+            </div>
+
+            <button type="submit" class="btn-save">
+                Salvar alterações
+            </button>
+
+        </form>
+
+        <a href="{% url 'ajustes' %}" class="btn-back">
+            ← Voltar para Ajustes
+        </a>
+
+    </main>
+
+</body>
+</html>

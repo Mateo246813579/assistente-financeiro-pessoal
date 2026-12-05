@@ -1,0 +1,448 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Nova despesa | Assistente Financeiro</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <style>
+        body {
+            background: #f6f5fb;
+            font-family: Arial, sans-serif;
+            color: #30294b;
+            min-height: 100vh;
+        }
+
+        .navbar-custom {
+            background: white;
+            border-bottom: 1px solid #eeecf4;
+            padding: 15px 0;
+        }
+
+        .logo {
+            width: 43px;
+            height: 43px;
+            background: #eeeafd;
+            border-radius: 13px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+        }
+
+        .brand-name {
+            font-weight: 700;
+            font-size: 16px;
+            color: #30294b;
+        }
+
+        .page-title {
+            font-size: 25px;
+            font-weight: 700;
+            color: #30294b;
+        }
+
+        .subtitle {
+            color: #89849a;
+            font-size: 14px;
+        }
+
+        .content-card {
+            background: white;
+            border: none;
+            border-radius: 18px;
+            padding: 25px;
+            box-shadow: 0 4px 16px rgba(57, 43, 105, 0.04);
+        }
+
+        .section-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #30294b;
+        }
+
+        .form-label {
+            font-size: 14px;
+            font-weight: 600;
+            color: #39334f;
+        }
+
+        .form-control,
+        .form-select {
+            border: 1px solid #dedbea;
+            border-radius: 11px;
+            padding: 13px;
+        }
+
+        .form-control:focus,
+        .form-select:focus {
+            border-color: #8b79d1;
+            box-shadow: 0 0 0 0.2rem rgba(105, 85, 189, 0.12);
+        }
+
+        .form-text {
+            color: #89849a;
+            font-size: 12px;
+        }
+
+        .btn-primary-custom {
+            background: #6955bd;
+            color: white;
+            border: none;
+            border-radius: 11px;
+            padding: 14px;
+            font-weight: 600;
+        }
+
+        .btn-primary-custom:hover {
+            background: #5743a8;
+            color: white;
+        }
+
+        .btn-back {
+            color: #6955bd;
+            background: white;
+            border: 1px solid #dedbea;
+            border-radius: 10px;
+            padding: 9px 15px;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .preview-card {
+            background: #f8f6ff;
+            border: 1px solid #eeeafd;
+            border-radius: 14px;
+            padding: 18px;
+        }
+
+        .installment-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 12px 0;
+            border-bottom: 1px solid #e9e5f3;
+            font-size: 14px;
+        }
+
+        .installment-row:last-child {
+            border-bottom: none;
+        }
+
+        .installment-value {
+            font-weight: 700;
+            color: #6955bd;
+            white-space: nowrap;
+        }
+
+        .preview-total {
+            font-size: 20px;
+            font-weight: 700;
+            color: #30294b;
+        }
+
+        footer {
+            color: #aaa5b6;
+            font-size: 12px;
+            padding: 30px 0;
+        }
+
+        @media (max-width: 576px) {
+            .content-card {
+                padding: 19px;
+            }
+
+            .page-title {
+                font-size: 22px;
+            }
+
+            .brand-name {
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- CABEÇALHO -->
+    <nav class="navbar-custom">
+        <div class="container d-flex align-items-center justify-content-between">
+
+            <div class="d-flex align-items-center gap-2">
+                <div class="logo">💰</div>
+
+                <div class="brand-name">
+                    Assistente Financeiro
+                </div>
+            </div>
+
+            <a href="{% url 'home' %}" class="btn-back">
+                ← Voltar ao painel
+            </a>
+
+        </div>
+    </nav>
+
+
+    <main class="container py-4">
+
+        <!-- TÍTULO -->
+        <section class="mb-4">
+
+            <h1 class="page-title">
+                🛒 Nova despesa
+            </h1>
+
+            <p class="subtitle">
+                Registre suas compras e acompanhe o impacto
+                no seu orçamento.
+            </p>
+
+        </section>
+
+
+        <!-- FORMULÁRIO -->
+        <section class="content-card mb-4">
+
+            <h2 class="section-title mb-4">
+                Informações da despesa
+            </h2>
+
+            {% if not form.fields.categoria.queryset.exists %}
+                <div class="alert alert-warning">
+                    Você ainda não possui categorias cadastradas.
+                    <a href="{% url 'ajustes' %}">Cadastrar categoria</a>
+                    antes de registrar uma despesa.
+                </div>
+            {% endif %}
+
+            <form method="post">
+
+                {% csrf_token %}
+
+                {% if form.non_field_errors %}
+                    <div class="alert alert-danger">
+                        {{ form.non_field_errors }}
+                    </div>
+                {% endif %}
+
+                {% for field in form %}
+
+                    <div class="mb-4">
+
+                        <label for="{{ field.id_for_label }}"
+                               class="form-label">
+                            {{ field.label }}
+                        </label>
+
+                        {{ field }}
+
+                        {% if field.help_text %}
+                            <div class="form-text mt-1">
+                                {{ field.help_text }}
+                            </div>
+                        {% endif %}
+
+                        {% for error in field.errors %}
+                            <div class="text-danger small mt-1">
+                                {{ error }}
+                            </div>
+                        {% endfor %}
+
+                    </div>
+
+                {% endfor %}
+
+
+                <!-- PRÉVIA DAS PARCELAS -->
+                <div class="preview-card mb-4">
+
+                    <h3 class="section-title mb-2">
+                        📅 Prévia do parcelamento
+                    </h3>
+
+                    <p class="subtitle mb-3">
+                        Confira como sua compra será distribuída
+                        nos próximos meses.
+                    </p>
+
+                    <div id="preview-vazio" class="subtitle">
+                        Preencha o valor, a data e a quantidade
+                        de parcelas para visualizar a previsão.
+                    </div>
+
+                    <div id="preview-conteudo" hidden>
+
+                        <div id="lista-parcelas"></div>
+
+                        <div class="d-flex justify-content-between
+                                    align-items-center mt-3">
+
+                            <strong>Total da compra</strong>
+
+                            <span class="preview-total"
+                                  id="valor-total-preview">
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <button type="submit"
+                        class="btn-primary-custom w-100">
+                    Salvar despesa
+                </button>
+
+            </form>
+
+        </section>
+
+
+        <footer class="text-center">
+            Assistente Financeiro Pessoal © 2026
+        </footer>
+
+    </main>
+
+
+    <!-- CÁLCULO VISUAL DAS PARCELAS -->
+    <script>
+
+        const valorInput = document.getElementById('id_valor_total');
+        const quantidadeInput = document.getElementById('id_quantidade_parcelas');
+        const dataInput = document.getElementById('id_data_compra');
+
+        const previewVazio = document.getElementById('preview-vazio');
+        const previewConteudo = document.getElementById('preview-conteudo');
+        const listaParcelas = document.getElementById('lista-parcelas');
+        const valorTotalPreview = document.getElementById('valor-total-preview');
+
+        const meses = [
+            'Janeiro', 'Fevereiro', 'Março',
+            'Abril', 'Maio', 'Junho',
+            'Julho', 'Agosto', 'Setembro',
+            'Outubro', 'Novembro', 'Dezembro'
+        ];
+
+        function formatarMoeda(centavos) {
+            return (centavos / 100).toLocaleString('pt-BR', {
+                style: 'currency',
+                currency: 'BRL'
+            });
+        }
+
+        function atualizarPreview() {
+
+            const valor = Number(valorInput.value);
+            const quantidade = Number(quantidadeInput.value);
+            const data = dataInput.value;
+
+            listaParcelas.innerHTML = '';
+
+            if (
+                !Number.isFinite(valor) ||
+                valor <= 0 ||
+                !Number.isInteger(quantidade) ||
+                quantidade < 1 ||
+                quantidade > 12 ||
+                !data
+            ) {
+                previewVazio.hidden = false;
+                previewConteudo.hidden = true;
+                return;
+            }
+
+            const valorCentavos = Math.round(valor * 100);
+
+            if (valorCentavos < quantidade) {
+                previewVazio.textContent =
+                    'O valor precisa ser suficiente para todas as parcelas.';
+                previewVazio.hidden = false;
+                previewConteudo.hidden = true;
+                return;
+            }
+
+            const [ano, mes, dia] = data.split('-').map(Number);
+
+            if (!ano || !mes || !dia) {
+                previewVazio.hidden = false;
+                previewConteudo.hidden = true;
+                return;
+            }
+
+            const valorBase = Math.floor(
+                valorCentavos / quantidade
+            );
+
+            const resto = valorCentavos % quantidade;
+
+            for (let i = 0; i < quantidade; i++) {
+
+                const indiceMes = ano * 12 + (mes - 1) + i;
+
+                const anoParcela = Math.floor(indiceMes / 12);
+                const mesParcela = (indiceMes % 12) + 1;
+
+                const ultimoDia = new Date(
+                    anoParcela,
+                    mesParcela,
+                    0
+                ).getDate();
+
+                const diaParcela = Math.min(dia, ultimoDia);
+
+                const valorParcela =
+                    valorBase + (i < resto ? 1 : 0);
+
+                const linha = document.createElement('div');
+
+                linha.className = 'installment-row';
+
+                const identificacao = document.createElement('span');
+
+                identificacao.textContent =
+                    `${i + 1}ª parcela — ` +
+                    `${String(diaParcela).padStart(2, '0')}/` +
+                    `${String(mesParcela).padStart(2, '0')}/` +
+                    `${anoParcela}`;
+
+                const valorElemento = document.createElement('span');
+
+                valorElemento.className = 'installment-value';
+
+                valorElemento.textContent =
+                    formatarMoeda(valorParcela);
+
+                linha.appendChild(identificacao);
+                linha.appendChild(valorElemento);
+
+                listaParcelas.appendChild(linha);
+            }
+
+            valorTotalPreview.textContent =
+                formatarMoeda(valorCentavos);
+
+            previewVazio.hidden = true;
+            previewConteudo.hidden = false;
+        }
+
+        valorInput.addEventListener('input', atualizarPreview);
+        quantidadeInput.addEventListener('change', atualizarPreview);
+        dataInput.addEventListener('change', atualizarPreview);
+
+        atualizarPreview();
+
+    </script>
+
+</body>
+</html>
